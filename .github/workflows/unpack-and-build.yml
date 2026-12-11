@@ -1,0 +1,57 @@
+name: ZIP entpacken und Android APK bauen
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  unpack-and-build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Repository auschecken
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: ZIP automatisch entpacken (falls vorhanden)
+        run: |
+          if [ -f "apkdecomp-android-project.zip" ]; then
+            echo "Entpacke apkdecomp-android-project.zip ..."
+            unzip -o apkdecomp-android-project.zip -x ".github/workflows/*"
+            rm -f apkdecomp-android-project.zip
+
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add -A
+            if ! git diff --cached --quiet; then
+              git commit -m "Projekt automatisch aus ZIP entpackt"
+              git push
+            fi
+          else
+            echo "Keine ZIP-Datei vorhanden – fahre direkt mit dem Build fort."
+          fi
+
+      - name: Java 17 einrichten
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Gradle 8.7 einrichten
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.7"
+
+      - name: Android Debug-APK bauen
+        run: gradle assembleDebug
+
+      - name: Fertige APK zum Download bereitstellen
+        uses: actions/upload-artifact@v4
+        with:
+          name: apkdecomp-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
