@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">apkdecomp</string>
+    <string name="subtitle">APK / XAPK / APKS Sicherheits- &amp; Strukturanalyse</string>
+    <string name="btn_select_file">APK / XAPK / APKS auswählen</string>
+    <string name="btn_copy_sha">SHA-256 kopieren</string>
+    <string name="btn_export_json">JSON</string>
+    <string name="btn_export_html">HTML</string>
+    <string name="btn_export_txt">TXT</string>
+    <string name="status_idle">Wähle eine APK-, XAPK- oder APKS-Datei aus, um die Analyse direkt auf dem Gerät zu starten.</string>
+    <string name="status_analyzing">Analysiere Archiv, prüfe ZIP-Sicherheit und erkenne Engines…</string>
+</resources>
